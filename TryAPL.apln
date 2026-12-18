@@ -354,8 +354,9 @@
 
       Erase←{
           names←' '(≠⊆⊢)⍵
-          missing←0=ns.⎕NC names
-          (⍺.⎕EX names)⊢(∨/missing)⍴⊂'not found',∊' ',¨missing/names
+          missing←0=⍺.⎕NC names
+          missing∨←(∨/'#⎕'∘∊)¨names
+          (⍺.⎕EX missing~⍛/names)⊢(∨/missing)⍴⊂'not found',∊' ',¨missing/names
       }
     ∇ path←GetDll ver;os;bit;file;content;pathfile;ghfile;tn
       os←ver∩⍥⎕C ⎕A
